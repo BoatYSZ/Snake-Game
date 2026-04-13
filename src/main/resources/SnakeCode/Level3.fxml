@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<StackPane fx:id="SP" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="860.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="SnakeCode.Level3_Controller">
+   <children>
+      <AnchorPane fx:id="AP1" onKeyPressed="#KeyToAP" prefHeight="860.0" prefWidth="960.0">
+         <children>
+            <ImageView fx:id="TitleBar" fitHeight="60.0" fitWidth="960.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../titleBar.png" />
+               </image></ImageView>
+            <ImageView fx:id="BackGround" fitHeight="800.0" fitWidth="960.0" layoutY="60.0">
+               <image>
+                  <Image url="@../UI-background3.png" />
+               </image>
+            </ImageView>
+            <Label fx:id="ScoreBoard" layoutX="12.0" layoutY="6.0" prefHeight="49.0" prefWidth="236.0" text="Score:" textFill="#50e819">
+               <font>
+                  <Font name="System Bold Italic" size="30.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="Wall1" fitHeight="128.0" fitWidth="128.0" layoutX="288.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Body/round_wall4x4.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="BirthPlace" fitHeight="32.0" fitWidth="32.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="EnemyHome1" fitHeight="32.0" fitWidth="32.0" layoutX="896.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="EnemyHome2" fitHeight="32.0" fitWidth="32.0" layoutX="896.0" layoutY="796.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="EnemyHome3" fitHeight="32.0" fitWidth="32.0" layoutX="32.0" layoutY="796.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="FoodArea_B1" fitHeight="128.0" fitWidth="448.0" layoutX="256.0" layoutY="508.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="FoodArea_B2" fitHeight="160.0" fitWidth="160.0" layoutX="416.0" layoutY="92.0" pickOnBounds="true" preserveRatio="true" />
+            <Button fx:id="Back" layoutX="834.0" mnemonicParsing="false" onAction="#OnBack" prefHeight="60.0" prefWidth="126.0" text="Back" textFill="#e53a19">
+               <font>
+                  <Font name="System Bold" size="30.0" />
+               </font></Button>
+            <Button fx:id="Pause" layoutX="708.0" mnemonicParsing="false" onAction="#OnPause" prefHeight="60.0" prefWidth="182.0" text="Pause" textFill="#50e819" AnchorPane.rightAnchor="126.0" AnchorPane.topAnchor="0.0">
+               <font>
+                  <Font name="System Bold" size="30.0" />
+               </font></Button>
+            <AnchorPane fx:id="AP3" prefHeight="800.0" prefWidth="960.0" visible="false">
+               <children>
+                  <Rectangle fx:id="FailCurtain1" arcHeight="5.0" arcWidth="5.0" height="800.0" stroke="TRANSPARENT" strokeType="INSIDE" width="960.0" y="60.0">
+                     <fill>
+                        <LinearGradient endX="1.0" endY="1.0" startX="1.0">
+                           <stops>
+                              <Stop>
+                                 <color>
+                                    <Color red="0.4000000059604645" green="0.25200000405311584" blue="0.25200000405311584" opacity="0.5699999928474426" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="1.0">
+                                 <color>
+                                    <Color opacity="0.0935361236333847" />
+                                 </color>
+                              </Stop>
+                           </stops>
+                        </LinearGradient>
+                     </fill>
+                  </Rectangle>
+                  <Polygon fill="#fffb007f" layoutX="537.0" layoutY="451.0" points="-125.66947174072266, 81.23943328857422, 48.091041564941406, 80.28495025634766, -42.4847412109375, -63.59368896484375" rotate="90.0" stroke="#ffffff00" strokeType="INSIDE" />
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="AP2" layoutY="60.0" prefHeight="800.0" prefWidth="960.0">
+               <children>
+                  <Rectangle fx:id="FailCurtain" arcHeight="5.0" arcWidth="5.0" height="800.0" stroke="TRANSPARENT" strokeType="INSIDE" width="960.0">
+                     <fill>
+                        <LinearGradient endX="1.0" endY="1.0" startX="1.0">
+                           <stops>
+                              <Stop>
+                                 <color>
+                                    <Color red="0.4000000059604645" green="0.25200000405311584" blue="0.25200000405311584" opacity="0.5699999928474426" />
+                                 </color>
+                              </Stop>
+                              <Stop offset="1.0">
+                                 <color>
+                                    <Color opacity="0.0935361236333847" />
+                                 </color>
+                              </Stop>
+                           </stops>
+                        </LinearGradient>
+                     </fill>
+                  </Rectangle>
+                  <Label fx:id="Failed" alignment="CENTER" layoutY="203.0" prefHeight="152.0" prefWidth="960.0" text="Failed" textFill="#cd2c2c">
+                     <font>
+                        <Font size="76.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="Menu" layoutX="362.0" layoutY="388.0" mnemonicParsing="false" onAction="#OnMenu" prefHeight="89.0" prefWidth="236.0" text="Return to Menu">
+                     <font>
+                        <Font name="System Bold" size="23.0" />
+                     </font></Button>
+               </children>
+            </AnchorPane>
+            <ImageView fx:id="FoodArea_A1" fitHeight="576.0" fitWidth="64.0" layoutX="864.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="FoodArea_B3" fitHeight="128.0" fitWidth="448.0" layoutX="288.0" layoutY="316.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="FoodArea_A3" fitHeight="160.0" fitWidth="160.0" layoutX="416.0" layoutY="668.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="FoodArea_A2" fitHeight="576.0" fitWidth="64.0" layoutX="64.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true" />
+            <Label fx:id="SpeedHalf" layoutX="378.0" layoutY="6.0" prefHeight="49.0" prefWidth="225.0" text="Speed × 0.5" textFill="#1968e5">
+               <font>
+                  <Font name="System Bold Italic" size="30.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="Wall2" fitHeight="128.0" fitWidth="128.0" layoutX="576.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Body/round_wall4x4.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="Wall3" fitHeight="128.0" fitWidth="128.0" layoutX="128.0" layoutY="412.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Body/round_wall4x4.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="Wall5" fitHeight="128.0" fitWidth="128.0" layoutX="288.0" layoutY="636.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Body/round_wall4x4.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="Wall6" fitHeight="128.0" fitWidth="128.0" layoutX="576.0" layoutY="636.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Body/round_wall4x4.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="Wall4" fitHeight="128.0" fitWidth="128.0" layoutX="736.0" layoutY="412.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Body/round_wall4x4.png" />
+               </image>
+            </ImageView>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>

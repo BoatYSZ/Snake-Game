@@ -1,0 +1,10 @@
+.label {
+    -fx-text-fill: #159c00;
+}
+.button {
+    -fx-text-fill: #159c00;
+    -fx-background-color:#d7a315;
+}
+.button:hover {
+    -fx-text-fill: red;
+}
